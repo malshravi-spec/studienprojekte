@@ -21,6 +21,7 @@ Projekte und praktische Arbeiten aus meinem Studium. In den Projektordnern sind 
 | Projekt | Beschreibung | Material |
 | --- | --- | --- |
 | STM32-Labor | Timer- und GPIO-Übung in C mit STM32CubeIDE. | [STM32CubeIDE-Projekt](projekte/stm32-systick/) |
+| Optischer Schalter | Zwei PCB-Revisionen in KiCad und Mikrocontroller-Firmware für die Bachelorarbeit. | [Projektbeschreibung und Platinenfoto](projekte/optical-switch/) |
 | Programmierbare Logik | VHDL-Labor mit einem seriell-parallelen Schieberegister. | [VHDL-Quellcode und Testbench](projekte/vhdl-sipo/) |
 
 ## Software, Daten und Signalverarbeitung
