@@ -1,21 +1,11 @@
-# Operator-Guided Optical Alignment and Calibration
+# Optical Alignment and Calibration
 
-For my bachelor's project, I wrote the Python routine that coordinated an optical alignment and calibration procedure. It took an operator-defined search window, called the alignment routine, and then let the operator repeat the alignment, proceed to calibration, or stop. My contribution shown here is that workflow.
+This code sample comes from my bachelor's project on optical fiber alignment and calibration. I wrote the Python routine that coordinates repeated alignment passes and lets the operator decide whether to start calibration.
 
-## Code and simulation
+## Original code sample
 
-- [alignment_workflow.py](alignment_workflow.py) is a newly written public example of the workflow. It accepts a sequence of search windows and keeps the alignment operation, operator decision, and calibration operation separate.
-- [demo.py](demo.py) demonstrates that workflow using a synthetic signal, a 3D grid search, and two-point calibration. These numerical methods were written for the simulation. The results are illustrative.
+[Open `test_align_and_calibrate.py`](./test_align_and_calibrate.py)
 
-![Simulated signal improvement over three passes and the verification error after calibration](./alignment-results.png)
+The function asks for a search window along the X, Y, and Z axes and calls the alignment routine. After each pass, the operator can repeat the alignment with a different window, proceed to calibration, or stop. The function also prompts the operator before changing from alignment to calibration and reports the result.
 
-## Run
-
-Requires Python 3.10 or later. Run from this directory:
-
-```sh
-python demo.py
-python demo.py --output results.json
-```
-
-The example repeats alignment twice and accepts the third pass. The report lists each simulated pass and the verification error before and after the simulated calibration.
+The original function body is reproduced here with three laboratory settings passed as arguments. The laboratory startup block has been omitted. The code expects the caller to supply objects for alignment and calibration, so it is a hardware-dependent source excerpt.

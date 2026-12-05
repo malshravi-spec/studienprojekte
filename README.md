@@ -28,7 +28,7 @@ Projekte und praktische Arbeiten aus meinem Studium. In den Projektordnern sind 
 
 | Projekt | Beschreibung | Material |
 | --- | --- | --- |
-| Optische Ausrichtung und Kalibrierung | Python-Simulation mit synthetischen Daten und Ergebnisgrafik. | [Demo und Quellcode](projekte/python-optical-alignment/) |
+| Optische Ausrichtung und Kalibrierung | Python-Routine aus der Bachelorarbeit zur Steuerung des Ausrichtungs- und Kalibrierungsablaufs. | [Quellcode](projekte/python-optical-alignment/) |
 | DSLP-Chat | Chat-Übung in C aus dem Modul Verteilte Systeme. | Projektübersicht |
 | SQL-Datenbankprojekt | Oracle-SQL mit Tabellenschemata und Constraints. | [SQL-Schemata](projekte/oracle-sql-schemata/) |
 | Kanal- und Quellencodierung | MATLAB-Labor zur blockweisen Bildverarbeitung mit diskreter Kosinustransformation und Quantisierung. | [MATLAB-Quellcode und Demo-Skript](projekte/matlab-dct/) · [Bildvergleich](dct-vergleich.png) |
