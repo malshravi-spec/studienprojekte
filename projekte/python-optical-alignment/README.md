@@ -1,11 +1,13 @@
 # Optical Alignment and Calibration
 
-This code sample comes from my bachelor's project on optical fiber alignment and calibration. I wrote the Python routine that coordinates repeated alignment passes and lets the operator decide whether to start calibration.
+These Python excerpts show the three alignment variants I compared in my bachelor's thesis.
 
-## Original code sample
+| Thesis listing | Variant | Source |
+| --- | --- | --- |
+| 5.2 | **Manual window selection.** The operator sets the X, Y, and Z search windows, then repeats the alignment, starts calibration, or stops. | [test_align_and_calibrate.py](./test_align_and_calibrate.py) |
+| 5.3 | **Automatic window reduction.** The routine shrinks the search windows by a fixed factor and compares peak positions across scans. | [automatic_reduction.py](./automatic_reduction.py) |
+| 5.4 | **Dynamic window adjustment.** The routine adjusts each axis using the difference between the measured peak positions. It can widen the search if the initial signal is too low. | [dynamic_peak_alignment.py](./dynamic_peak_alignment.py) |
 
-[Open `test_align_and_calibrate.py`](./test_align_and_calibrate.py)
+Both automatic variants use [scan_profiles.py](./scan_profiles.py) to compare peak positions. The automatic variants also use NumPy.
 
-The function asks for a search window along the X, Y, and Z axes and calls the alignment routine. After each pass, the operator can repeat the alignment with a different window, proceed to calibration, or stop. The function also prompts the operator before changing from alignment to calibration and reports the result.
-
-The original function body is reproduced here with three laboratory settings passed as arguments. The laboratory startup block has been omitted. The code expects the caller to supply objects for alignment and calibration, so it is a hardware-dependent source excerpt.
+The examples retain the original control logic, with laboratory settings passed as arguments and plot display passed as a callback. They expect compatible instrument interfaces from the caller.
