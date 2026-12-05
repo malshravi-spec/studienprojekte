@@ -1,16 +1,15 @@
-# Python Optical Alignment and Calibration
+# Operator-Guided Optical Alignment and Calibration
 
-In my bachelor's project, I implemented the Python workflow that ran repeated alignment passes and initiated calibration after the alignment was accepted. This standalone simulation demonstrates how an alignment-and-calibration workflow can be organized using synthetic inputs.
+For my bachelor's project, I wrote the Python routine that coordinated an optical alignment and calibration procedure. It took an operator-defined search window, called the alignment routine, and then let the operator repeat the alignment, proceed to calibration, or stop. My contribution shown here is that workflow.
 
-![Simulation results showing a rising alignment score and reduced reference error](./alignment-results.png)
+## Code and simulation
 
-## What the simulation demonstrates
+- [alignment_workflow.py](alignment_workflow.py) is a newly written public example of the workflow. It accepts a sequence of search windows and keeps the alignment operation, operator decision, and calibration operation separate.
+- [demo.py](demo.py) demonstrates that workflow using a synthetic signal, a 3D grid search, and two-point calibration. These numerical methods were written for the simulation. The results are illustrative.
 
-- **Alignment.** Scans a 3D grid and centers the next pass on the position with the strongest simulated signal. The search window gets smaller in each of the three passes.
-- **Calibration.** Uses two synthetic references to correct an offset and scale error, then checks the result against a separate verification reading.
-- **Reporting.** Prints the position and score for each pass and the verification error before and after calibration. All values are simulated and use arbitrary units.
+![Simulated signal improvement over three passes and the verification error after calibration](./alignment-results.png)
 
-## Run locally
+## Run
 
 Requires Python 3.10 or later. Run from this directory:
 
@@ -19,4 +18,4 @@ python demo.py
 python demo.py --output results.json
 ```
 
-The grid search and two-point correction are illustrative implementations for this simulation.
+The example repeats alignment twice and accepts the third pass. The report lists each simulated pass and the verification error before and after the simulated calibration.

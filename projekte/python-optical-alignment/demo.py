@@ -6,6 +6,8 @@ from itertools import product
 from math import exp
 from pathlib import Path
 
+from alignment_workflow import run_alignment_workflow
+
 Position = tuple[float, float, float]
 
 
@@ -46,15 +48,22 @@ def calibrate() -> dict[str, float]:
 def run_demo() -> dict:
     position = (0.0, 0.0, 0.0)
     initial_score = simulated_signal(position)
-    passes = []
-    for radius in (2.0, 0.8, 0.3):
+    windows = (2.0, 0.8, 0.3)
+
+    def align(radius: float) -> dict:
+        nonlocal position
         position, score = find_alignment(position, radius)
-        passes.append({"radius": radius, "position": position, "score": score})
+        return {"radius": radius, "position": position, "score": score}
+
+    def review(result: dict) -> bool:
+        return result["radius"] == windows[-1]
+
+    passes, calibration = run_alignment_workflow(windows, align, review, calibrate)
     return {
         "data": "synthetic",
         "initial_score": initial_score,
         "alignment_passes": passes,
-        "calibration": calibrate(),
+        "calibration": calibration,
     }
 
 
